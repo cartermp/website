@@ -256,10 +256,13 @@
 
 [data-theme="creative"] .post-list > li::after,
 [data-theme="creative"] .reading-prose::before {
+  --stripe-angle: 115deg;
+  --stripe-period: 3.2rem;
+  --stripe-travel: calc(var(--stripe-period) / sin(var(--stripe-angle)));
   display: block;
   height: 0.45rem;
   border-radius: 1rem;
-  background: repeating-linear-gradient(115deg, #ff5ab8 0 0.8rem, #ffe455 0.8rem 1.6rem, #75eacb 1.6rem 2.4rem, #b18bff 2.4rem 3.2rem);
+  background: repeating-linear-gradient(var(--stripe-angle), #ff5ab8 0 0.8rem, #ffe455 0.8rem 1.6rem, #75eacb 1.6rem 2.4rem, #b18bff 2.4rem var(--stripe-period)) no-repeat;
   content: "";
   pointer-events: none;
 }
@@ -287,6 +290,8 @@
 
   [data-theme="creative"] .post-list > li::after,
   [data-theme="creative"] .reading-prose::before {
+    /* Keep the moving gradient covering the bar for a full stripe cycle. */
+    background-size: calc(100% + var(--stripe-travel)) 100%;
     animation: creative-candy-stripe 1.8s linear infinite;
   }
 
@@ -315,7 +320,8 @@
 }
 
 @keyframes creative-candy-stripe {
-  to { background-position: calc(3.2rem / sin(115deg)) 0; }
+  from { background-position: calc(-1 * var(--stripe-travel)) 0; }
+  to { background-position: 0 0; }
 }
 
 [data-theme="creative"] .post-title-link > span {
