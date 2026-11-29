@@ -1,10 +1,10 @@
 ---
-import { render, type CollectionEntry } from "astro:content"
-import { notePath } from "../lib/site"
+import { render } from "astro:content"
+import { notePath, type DatedNote } from "../lib/site"
 import TagList from "./TagList.astro"
 
 interface Props {
-  note: CollectionEntry<"notes">
+  note: DatedNote
   heading: "h1" | "h2" | "h3"
 }
 
