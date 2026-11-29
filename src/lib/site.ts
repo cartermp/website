@@ -1,6 +1,7 @@
-import { getCollection } from "astro:content"
+import { getCollection, type CollectionEntry } from "astro:content"
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+const noteMonth = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" })
 
 export const title = "Phillip Carter"
 export const description = "Phillip Carter's spot on the web."
@@ -20,8 +21,18 @@ export function postPath(id: string) {
   return localPath(`/posts/${id}/`)
 }
 
-export function notePath(id: string) {
-  return localPath(`/notes/${id}/`)
+export function noteParams({ id, data: { date } }: CollectionEntry<"notes">) {
+  return {
+    year: String(date.getUTCFullYear()).padStart(4, "0"),
+    month: noteMonth.format(date),
+    day: String(date.getUTCDate()),
+    slug: id,
+  }
+}
+
+export function notePath(note: CollectionEntry<"notes">) {
+  const { year, month, day, slug } = noteParams(note)
+  return localPath(`/${year}/${month}/${day}/${slug}/`)
 }
 
 export function tagPath(tag: string) {

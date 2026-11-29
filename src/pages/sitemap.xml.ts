@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const paths = [
     "/", "/about/", "/notes/",
     ...posts.map(({ id }) => postPath(id)),
-    ...notes.map(({ id }) => notePath(id)),
+    ...notes.map(notePath),
     ...Array.from(tags, tagPath),
   ]
   const urls = paths.map((path) => `  <url><loc>${canonicalUrl(path)}</loc></url>`).join("\n")
