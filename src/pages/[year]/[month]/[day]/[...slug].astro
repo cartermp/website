@@ -1,13 +1,13 @@
 ---
-import Note from "../../components/Note.astro"
-import ThemePicker from "../../components/ThemePicker.astro"
-import WritingNav from "../../components/WritingNav.astro"
-import SiteLayout from "../../layouts/SiteLayout.astro"
-import { getNotes } from "../../lib/site"
+import Note from "../../../../components/Note.astro"
+import ThemePicker from "../../../../components/ThemePicker.astro"
+import WritingNav from "../../../../components/WritingNav.astro"
+import SiteLayout from "../../../../layouts/SiteLayout.astro"
+import { getNotes, noteParams } from "../../../../lib/site"
 
 export async function getStaticPaths() {
   return (await getNotes()).map((note) => ({
-    params: { slug: note.id },
+    params: noteParams(note),
     props: { note },
   }))
 }

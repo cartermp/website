@@ -42,12 +42,12 @@ Only `title` and `date` are required. Label fenced code blocks with a language s
 
 ## Write a note
 
-Add a Markdown file to [content/notes](content/notes). The commentary appears on `/notes/` and gets a permalink based on the filename.
+Add a Markdown file to [content/notes](content/notes). The commentary appears on `/notes/`. The date in the frontmatter and the filename set the permalink. For example, `a-headline-for-the-note.md` dated `2026-11-09` appears at `/2026/Nov/9/a-headline-for-the-note/`.
 
 ```md
 ---
 title: A headline for the note
-date: "2026-11-29"
+date: "2026-11-09"
 source: "https://example.com/story"
 tags: engineering, ai
 ---

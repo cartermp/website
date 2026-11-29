@@ -24,7 +24,7 @@ const date = data.date.toLocaleDateString("en-US", {
         Heading === "h1" ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl",
       ]}>
         {Heading === "h1" ? data.title : (
-          <a href={notePath(note.id)} class="decoration-1 underline-offset-4 hover:text-accent hover:underline focus-visible:underline">{data.title}</a>
+          <a href={notePath(note)} class="decoration-1 underline-offset-4 hover:text-accent hover:underline focus-visible:underline">{data.title}</a>
         )}
       </Heading>
     </div>
