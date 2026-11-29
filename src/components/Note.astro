@@ -1,0 +1,46 @@
+---
+import { render, type CollectionEntry } from "astro:content"
+import { notePath } from "../lib/site"
+import TagList from "./TagList.astro"
+
+interface Props {
+  note: CollectionEntry<"notes">
+  heading: "h1" | "h2" | "h3"
+}
+
+const { note, heading: Heading } = Astro.props
+const { data } = note
+const { Content } = await render(note)
+const date = data.date.toLocaleDateString("en-US", {
+  year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
+})
+---
+<article class="reading-prose min-w-0 rounded-2xl border border-line bg-canvas px-5 py-5 sm:px-7 sm:py-6">
+  <header class="flex items-start justify-between gap-4">
+    <div class="min-w-0">
+      <time datetime={data.date.toISOString()} class="text-sm text-muted">{date}</time>
+      <Heading class:list={[
+        "mt-1 font-display font-medium leading-tight tracking-tight break-words text-ink",
+        Heading === "h1" ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl",
+      ]}>
+        {Heading === "h1" ? data.title : (
+          <a href={notePath(note.id)} class="decoration-1 underline-offset-4 hover:text-accent hover:underline focus-visible:underline">{data.title}</a>
+        )}
+      </Heading>
+    </div>
+    <slot />
+  </header>
+  <div class="markdown-content prose mt-3 max-w-[68ch] min-w-0 break-words prose-p:first:mt-0 prose-p:last:mb-0">
+    <Content />
+  </div>
+  {(data.source || data.tags.length > 0) && (
+    <footer class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {data.source && (
+        <a href={data.source} class="text-sm font-medium text-accent underline decoration-1 underline-offset-4">
+          Source <span class="text-muted">({new URL(data.source).hostname})</span>
+        </a>
+      )}
+      <TagList tags={data.tags} />
+    </footer>
+  )}
+</article>

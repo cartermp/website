@@ -1,6 +1,6 @@
 # phillipcarter.dev
 
-Phillip Carter’s personal site, with essays on building software and working with AI. Subscribe via [RSS](https://phillipcarter.dev/rss.xml).
+Phillip Carter’s personal site, with essays on building software and working with AI, plus short notes on news and links. Subscribe to posts via [RSS](https://phillipcarter.dev/rss.xml).
 
 [Visit the site](https://phillipcarter.dev)
 
@@ -40,6 +40,23 @@ Write the post here.
 
 Only `title` and `date` are required. Label fenced code blocks with a language such as `fsharp`, `go`, or `json` for Shiki highlighting in both themes. Put post images in [public/img](public/img) and reference them as `/img/filename.png`. Edit [about.md](content/pages/about.md) to update both the homepage bio and `/about/`.
 
+## Write a note
+
+Add a Markdown file to [content/notes](content/notes). The commentary appears on `/notes/` and gets a permalink based on the filename.
+
+```md
+---
+title: A headline for the note
+date: "2026-11-29"
+source: "https://example.com/story"
+tags: engineering, ai
+---
+
+Write a paragraph or two of commentary here.
+```
+
+`source` and `tags` are optional. Use the same tag spelling as a post to list both under that tag.
+
 ## Deploy
 
 [The Pages workflow](.github/workflows/pages.yml) checks and builds pull requests. Pushes to `main` and manual runs also deploy `out/`. Pushes that only change the README, agent instructions, or license skip deployment.
@@ -52,7 +69,7 @@ The static route `/email/` redirects to `email.phillipcarter.dev`.
 
 ## How it fits together
 
-- [The posts collection](src/content.config.ts) validates Markdown frontmatter and derives post slugs from filenames. [PostList](src/components/PostList.astro) renders both the homepage and tag listings.
+- [The collections](src/content.config.ts) validate Markdown frontmatter and derive post and note slugs from filenames. [PostList](src/components/PostList.astro) renders long-form listings, and [Note](src/components/Note.astro) renders short commentary on the notes archive, permalinks, and tag pages.
 - [Global CSS](src/styles/global.css) and the [default theme styles](src/styles/creative.css) define the themes. [The site layout](src/layouts/SiteLayout.astro) applies a reader’s saved choice before the page renders.
 - [Astro config](astro.config.mjs) wires up Tailwind and Shiki, prefixes Markdown asset URLs for project sites, and preserves encoded tag URLs such as `/tags/F%23/`. [The RSS endpoint](src/pages/rss.xml.ts) preserves existing item identifiers.
 - [AGENTS.md](AGENTS.md) records the build and lockfile requirements.
