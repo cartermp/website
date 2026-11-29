@@ -56,7 +56,8 @@
   color: var(--accent);
 }
 
-.reading-prose {
+.reading-prose,
+.reading-prose .prose {
   --tw-prose-body: var(--ink);
   --tw-prose-headings: var(--ink);
   --tw-prose-links: var(--accent);
