@@ -4,6 +4,7 @@ import SiteLayout from "../layouts/SiteLayout.astro"
 import ThemePicker from "../components/ThemePicker.astro"
 import SocialLinks from "../components/SocialLinks.astro"
 import PostList from "../components/PostList.astro"
+import WritingNav from "../components/WritingNav.astro"
 import { getPosts, title } from "../lib/site"
 
 const posts = await getPosts()
@@ -20,7 +21,8 @@ const posts = await getPosts()
       </section>
       <SocialLinks />
     </header>
-    <section aria-labelledby="posts" class="mt-9 sm:mt-12">
+    <div class="mt-8 sm:mt-10"><WritingNav current="posts" /></div>
+    <section aria-labelledby="posts" class="mt-6">
       <h2 id="posts" class="mb-3 px-2 font-display text-2xl font-medium tracking-tight text-ink sm:px-4">Posts</h2>
       <PostList posts={posts} />
     </section>

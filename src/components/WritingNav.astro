@@ -1,0 +1,22 @@
+---
+import { localPath } from "../lib/site"
+
+interface Props {
+  current?: "posts" | "notes"
+}
+
+const { current } = Astro.props
+const links = [
+  { section: "posts", label: "Posts", path: "/" },
+  { section: "notes", label: "Notes", path: "/notes/" },
+]
+---
+<nav aria-label="Writing" class="flex flex-wrap gap-2">
+  {links.map(({ section, label, path }) => (
+    <a
+      href={localPath(path)}
+      aria-current={current === section ? "page" : undefined}
+      class="rounded-full border border-line bg-canvas px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-tint hover:text-accent aria-[current=page]:border-accent aria-[current=page]:bg-accent aria-[current=page]:text-canvas"
+    >{label}</a>
+  ))}
+</nav>
