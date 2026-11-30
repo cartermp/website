@@ -3,7 +3,8 @@ import Note from "../../../../components/Note.astro"
 import ThemePicker from "../../../../components/ThemePicker.astro"
 import WritingNav from "../../../../components/WritingNav.astro"
 import SiteLayout from "../../../../layouts/SiteLayout.astro"
-import { getNotes, noteParams } from "../../../../lib/site"
+import { noteExcerpt, notePreview } from "../../../../lib/note-preview"
+import { getNotes, noteParams, type DatedNote } from "../../../../lib/site"
 
 export async function getStaticPaths() {
   return (await getNotes()).map((note) => ({
@@ -12,9 +13,10 @@ export async function getStaticPaths() {
   }))
 }
 
-const { note } = Astro.props
+const { note } = Astro.props as { note: DatedNote }
+const excerpt = noteExcerpt(note)
 ---
-<SiteLayout kind="article" pageTitle={note.data.title}>
+<SiteLayout kind="article" pageTitle={note.data.title} summary={excerpt || note.data.title} socialImage={notePreview(note, excerpt)}>
   <div class="mx-auto max-w-[52rem]">
     <WritingNav />
     <div class="mt-6">
