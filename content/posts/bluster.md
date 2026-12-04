@@ -5,7 +5,7 @@ date: "2026-11-21"
 tags: ai, llms
 ---
 
-There's a lot of talk online about how people have set up a systems where bots orchestrate fleets agents to write a ton of code, emitting hundreds or thousands of PRs towards some goal. By producing orders of magnitude more code than ever before, you can ostensibly get so much more done and very quickly.
+There's a lot of talk online about how people have set up systems where bots orchestrate fleets of agents to write a ton of code, emitting hundreds or thousands of PRs towards some goal. By producing orders of magnitude more code than ever before, you can ostensibly get so much more done and very quickly.
 
 ## The post about making Grok Bot
 
@@ -15,12 +15,12 @@ She [posted about how she (and to an extent the Grok Bot team)](https://x.com/po
 
 This is actually pretty cool once you get past the initial feeling of being uncomfortable with that much code flying around. I've believed myself for a few years now that validation is the bottleneck, and it's actually quite hard, and software teams of the future will build validation systems more than anything else.
 
-The prevailing theory here is that agentic systems let add a substantial amount of development velocity, so much so that even if there's some short-term disruptions or bugs they get blasted through by the sheer amount of code solving problems.
+The prevailing theory here is that agentic systems add a substantial amount of development velocity, so much so that even if there's some short-term disruptions or bugs they get blasted through by the sheer amount of code solving problems.
 
-The problem is that Grok Bot is just not very good at once you're past the initial honeymoon phase of using a stateful AI assistant:
+The problem is that Grok Bot is just not very good once you're past the initial honeymoon phase of using a stateful AI assistant:
 
 - Surprisingly (in a very bad way) high token burn rate for simple tasks
-- A significant drop-off in quality when you try to do real-world, producive work with it
+- A significant drop-off in quality when you try to do real-world, productive work with it
 - A wild amount of security issues, particularly given that all bots share the same computer and credentials
 - Sensitive data leakage issues (the infamous dude whose bot posted his personal finances to his company slack)
 - Many reports of mobile issues, be it general stability or just draining the battery
@@ -61,6 +61,6 @@ And yet, I can't help but feel like these don't really count. In each case, noth
 
 The vast, vast majority of software in the world just doesn't work like that. Most business problems don't get solved because you could rewrite a codebase to Rust, improve perf by X%, or prove you can do well on a (typically flawed) benchmark.
 
-Often what's stated for these kinds of efforts is there's _so much potential_ to do more, but so far all I see is go unrealized.
+Often what's stated for these kinds of efforts is there's _so much potential_ to do more, but so far all I see is that potential going unrealized.
 
 Maybe it's all just bluster.
