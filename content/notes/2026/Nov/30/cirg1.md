@@ -4,7 +4,7 @@ source: "https://cirg.org/statements/1/"
 tags: ai, cryptography
 ---
 
-It seems the [Cryptography Incident Review Group](https://cirg.org/) has their [first public statement](https://cirg.org/statements/1/). In a [previous post](../29/cirg.md) I suggested on potential outcome:
+It seems the [Cryptography Incident Review Group](https://cirg.org/) has their [first public statement](https://cirg.org/statements/1/). In a [previous post](/2026/Nov/29/cirg/) I suggested on potential outcome:
 
 > A major theoretical breakthrough is found, but in all practicality this is just for the cryptographers to care about.
 
