@@ -5,9 +5,9 @@ interface Props {
 
 const { scene } = Astro.props
 const stickers = {
-  home: ["✿", "✧", "♥", "★", "☻", "✹", "✿", "✷"],
-  posts: ["◆", "✷", "◉", "✹", "★", "◆", "✧", "●"],
-  article: ["✦", "☄", "✧", "✦", "☾", "✷", "✧", "★"],
+  home: ["✳", "↯", "◆", "◎", "✕", "✳", "◒", "↗"],
+  posts: ["◆", "✳", "◎", "↗", "✕", "◆", "↯", "◒"],
+  article: ["✳", "↯", "◎", "◆", "◒", "✕", "↗", "✳"],
 }
 
 const paths = [
@@ -25,8 +25,8 @@ const paths = [
   <span class="creative-sunburst"></span>
   <span class="creative-orbit"></span>
   <span class="creative-squiggle"></span>
-  <span class="creative-star">✦</span>
-  <span class="creative-flower">✿</span>
+  <span class="creative-star">✳</span>
+  <span class="creative-bolt">↯</span>
   {paths.map(({ x, y, dx, dy, time, delay }, index) => (
     <span
       class="creative-drifter"
