@@ -69,7 +69,7 @@ The static route `/email/` redirects to `email.phillipcarter.dev`.
 ## How it fits together
 
 - [The collections](src/content.config.ts) validate Markdown frontmatter and derive post and note slugs from filenames. [PostList](src/components/PostList.astro) renders long-form listings, and [Note](src/components/Note.astro) renders short commentary on the notes archive, permalinks, and tag pages.
-- [Global CSS](src/styles/global.css) and the [default theme styles](src/styles/creative.css) define the themes. [The site layout](src/layouts/SiteLayout.astro) applies a reader’s saved choice before the page renders.
+- [Global CSS](src/styles/global.css) follows the reader’s system color scheme by default. [The site layout](src/layouts/SiteLayout.astro) applies any saved Light or Dark override before the page renders.
 - [Astro config](astro.config.mjs) wires up Tailwind and Shiki, prefixes Markdown asset URLs for project sites, and preserves encoded tag URLs such as `/tags/F%23/`. [The RSS endpoint](src/pages/rss.xml.ts) preserves existing item identifiers.
 - [AGENTS.md](AGENTS.md) records the build and lockfile requirements.
 
