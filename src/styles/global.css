@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-canvas: var(--canvas);
@@ -15,24 +14,18 @@
 }
 
 :root {
-  --canvas: #faf8f6;
-  --surface: #f0eae8;
-  --tint: #ece3ef;
-  --line: #ded4d9;
-  --ink: #2e2630;
-  --muted: #645862;
-  --accent: #693e66;
+  color-scheme: light dark;
+  --canvas: light-dark(#faf8f6, #201c23);
+  --surface: light-dark(#f0eae8, #2c2630);
+  --tint: light-dark(#ece3ef, #3b2d42);
+  --line: light-dark(#ded4d9, #443b48);
+  --ink: light-dark(#2e2630, #eee5ed);
+  --muted: light-dark(#645862, #c2b3c1);
+  --accent: light-dark(#693e66, #e6b9db);
 }
 
-:root.dark {
-  --canvas: #201c23;
-  --surface: #2c2630;
-  --tint: #3b2d42;
-  --line: #443b48;
-  --ink: #eee5ed;
-  --muted: #c2b3c1;
-  --accent: #e6b9db;
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 .home-intro {
   background: linear-gradient(120deg, var(--surface), var(--tint));
@@ -92,12 +85,7 @@
 
 .markdown-content .astro-code,
 .markdown-content .astro-code span {
-  color: var(--shiki-light, inherit);
-}
-
-.dark .markdown-content .astro-code,
-.dark .markdown-content .astro-code span {
-  color: var(--shiki-dark, inherit);
+  color: light-dark(var(--shiki-light, currentColor), var(--shiki-dark, currentColor));
 }
 
 .markdown-content :not(pre) > code:not(pre code) {
@@ -140,7 +128,7 @@
 .theme-trigger [data-mode] { display: none; }
 [data-theme="light"] .theme-trigger [data-mode="light"],
 [data-theme="dark"] .theme-trigger [data-mode="dark"],
-[data-theme="creative"] .theme-trigger [data-mode="creative"] { display: inline; }
+[data-theme="system"] .theme-trigger [data-mode="system"] { display: inline; }
 
 .theme-options {
   position: absolute;
